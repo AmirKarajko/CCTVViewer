@@ -1,0 +1,68 @@
+﻿using System;
+using System.Drawing;
+using System.IO;
+using System.Net;
+using System.Windows.Forms;
+
+namespace CCTVViewer
+{
+    public partial class CameraControl : UserControl
+    {
+        public string ipAddress;
+        public int port;
+        public int channel;
+        public string username;
+        public string password;
+
+        public CameraControl()
+        {
+            InitializeComponent();
+        }
+
+        private void timer_Tick(object sender, EventArgs e)
+        {
+            // "http://192.168.0.18/cgi-bin/snapshot.cgi?chn=0&u=admin&p=admin"
+            string cameraURL = "http://" + ipAddress + "/cgi-bin/snapshot.cgi?chn=" + channel + "&u=" + username + "&p=" + password;
+
+            string exeDirectory = AppDomain.CurrentDomain.BaseDirectory;
+            string outputPath = Path.Combine(exeDirectory, channel + "_snapshot.png");
+
+            groupBox.Text = "Camera: " + channel;
+
+            try
+            {
+                using (WebClient client = new WebClient())
+                {
+                    client.DownloadFileCompleted += (s, ev) =>
+                    {
+                        this.Invoke((MethodInvoker)delegate
+                        {
+                            try
+                            {
+                                pictureBox.Image?.Dispose();
+
+                                Image img = Image.FromFile(outputPath);
+
+                                pictureBox.Image = new Bitmap(img);
+                                pictureBox.BackColor = Color.Black;
+
+                                img.Dispose();
+
+                                pictureBox.SizeMode = PictureBoxSizeMode.Zoom;
+                            }
+                            catch (Exception ex)
+                            {
+                                //MessageBox.Show("Error loading image: " + ex.Message);
+                            }
+                        });
+                    };
+                    client.DownloadFileAsync(new Uri(cameraURL), outputPath);
+                }
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show("Error downloading image: " + ex.Message);
+            }
+        }
+    }
+}
