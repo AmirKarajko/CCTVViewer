@@ -64,5 +64,18 @@ namespace CCTVViewer
                 MessageBox.Show("Error downloading image: " + ex.Message);
             }
         }
+
+        private void pictureBox_MouseUp(object sender, MouseEventArgs e)
+        {
+            if (e.Button == MouseButtons.Right)
+            {
+                contextMenuStrip1.Show(this, e.Location);
+            }
+        }
+
+        private void deleteToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            this.Parent?.Controls.Remove(this);
+        }
     }
 }
