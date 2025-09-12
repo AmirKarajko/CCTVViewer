@@ -53,6 +53,12 @@
     <Compile Include="AddCameraForm.Designer.cs">
       <DependentUpon>AddCameraForm.cs</DependentUpon>
     </Compile>
+    <Compile Include="CameraConfigForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="CameraConfigForm.Designer.cs">
+      <DependentUpon>CameraConfigForm.cs</DependentUpon>
+    </Compile>
     <Compile Include="CameraControl.cs">
       <SubType>UserControl</SubType>
     </Compile>
@@ -75,6 +81,9 @@
     </Compile>
     <EmbeddedResource Include="AddCameraForm.resx">
       <DependentUpon>AddCameraForm.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="CameraConfigForm.resx">
+      <DependentUpon>CameraConfigForm.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="CameraControl.resx">
       <DependentUpon>CameraControl.cs</DependentUpon>

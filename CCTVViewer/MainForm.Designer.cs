@@ -34,9 +34,11 @@
             this.cameraToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.addCameraToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.removeCameraToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
-            this.tableLayoutPanel = new System.Windows.Forms.TableLayoutPanel();
             this.toolStripSeparator1 = new System.Windows.Forms.ToolStripSeparator();
             this.searchVideoToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
+            this.tableLayoutPanel = new System.Windows.Forms.TableLayoutPanel();
+            this.configurationToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
+            this.toolStripSeparator2 = new System.Windows.Forms.ToolStripSeparator();
             this.menuStrip1.SuspendLayout();
             this.SuspendLayout();
             // 
@@ -63,13 +65,15 @@
             // exitToolStripMenuItem
             // 
             this.exitToolStripMenuItem.Name = "exitToolStripMenuItem";
-            this.exitToolStripMenuItem.Size = new System.Drawing.Size(180, 22);
+            this.exitToolStripMenuItem.Size = new System.Drawing.Size(92, 22);
             this.exitToolStripMenuItem.Text = "Exit";
             this.exitToolStripMenuItem.Click += new System.EventHandler(this.exitToolStripMenuItem_Click);
             // 
             // cameraToolStripMenuItem
             // 
             this.cameraToolStripMenuItem.DropDownItems.AddRange(new System.Windows.Forms.ToolStripItem[] {
+            this.configurationToolStripMenuItem,
+            this.toolStripSeparator2,
             this.addCameraToolStripMenuItem,
             this.removeCameraToolStripMenuItem,
             this.toolStripSeparator1,
@@ -92,6 +96,18 @@
             this.removeCameraToolStripMenuItem.Text = "Remove Camera";
             this.removeCameraToolStripMenuItem.Click += new System.EventHandler(this.removeCameraToolStripMenuItem_Click);
             // 
+            // toolStripSeparator1
+            // 
+            this.toolStripSeparator1.Name = "toolStripSeparator1";
+            this.toolStripSeparator1.Size = new System.Drawing.Size(177, 6);
+            // 
+            // searchVideoToolStripMenuItem
+            // 
+            this.searchVideoToolStripMenuItem.Name = "searchVideoToolStripMenuItem";
+            this.searchVideoToolStripMenuItem.Size = new System.Drawing.Size(180, 22);
+            this.searchVideoToolStripMenuItem.Text = "Search Video";
+            this.searchVideoToolStripMenuItem.Click += new System.EventHandler(this.searchVideoToolStripMenuItem_Click);
+            // 
             // tableLayoutPanel
             // 
             this.tableLayoutPanel.ColumnCount = 1;
@@ -104,17 +120,17 @@
             this.tableLayoutPanel.Size = new System.Drawing.Size(670, 289);
             this.tableLayoutPanel.TabIndex = 4;
             // 
-            // toolStripSeparator1
+            // configurationToolStripMenuItem
             // 
-            this.toolStripSeparator1.Name = "toolStripSeparator1";
-            this.toolStripSeparator1.Size = new System.Drawing.Size(177, 6);
+            this.configurationToolStripMenuItem.Name = "configurationToolStripMenuItem";
+            this.configurationToolStripMenuItem.Size = new System.Drawing.Size(180, 22);
+            this.configurationToolStripMenuItem.Text = "Configuration";
+            this.configurationToolStripMenuItem.Click += new System.EventHandler(this.configurationToolStripMenuItem_Click);
             // 
-            // searchVideoToolStripMenuItem
+            // toolStripSeparator2
             // 
-            this.searchVideoToolStripMenuItem.Name = "searchVideoToolStripMenuItem";
-            this.searchVideoToolStripMenuItem.Size = new System.Drawing.Size(180, 22);
-            this.searchVideoToolStripMenuItem.Text = "Search Video";
-            this.searchVideoToolStripMenuItem.Click += new System.EventHandler(this.searchVideoToolStripMenuItem_Click);
+            this.toolStripSeparator2.Name = "toolStripSeparator2";
+            this.toolStripSeparator2.Size = new System.Drawing.Size(177, 6);
             // 
             // MainForm
             // 
@@ -143,6 +159,8 @@
         private System.Windows.Forms.TableLayoutPanel tableLayoutPanel;
         private System.Windows.Forms.ToolStripSeparator toolStripSeparator1;
         private System.Windows.Forms.ToolStripMenuItem searchVideoToolStripMenuItem;
+        private System.Windows.Forms.ToolStripMenuItem configurationToolStripMenuItem;
+        private System.Windows.Forms.ToolStripSeparator toolStripSeparator2;
     }
 }
 

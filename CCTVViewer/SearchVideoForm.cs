@@ -7,9 +7,9 @@ namespace CCTVViewer
 {
     public partial class SearchVideoForm : Form
     {
-        private readonly string cameraIP = "192.168.0.18";
-        private readonly string username = "admin";
-        private readonly string password = "admin";
+        private readonly string cameraIP = Properties.Settings.Default.IP;
+        private readonly string username = Properties.Settings.Default.Username;
+        private readonly string password = Properties.Settings.Default.Password;
         private readonly string baseDownloadUrl;
 
         public SearchVideoForm()
