@@ -1,5 +1,4 @@
 ﻿using System;
-using System.Drawing;
 using System.Windows.Forms;
 
 namespace CCTVViewer
@@ -24,32 +23,6 @@ namespace CCTVViewer
 
                 if (addCameraForm.DialogResult == DialogResult.OK)
                 {
-                    int columns = 0;
-
-                    if (tableLayoutPanel.Controls.Count < 3)
-                    {
-                        columns = tableLayoutPanel.Controls.Count + 1;
-                    }
-                    else
-                    {
-                        columns = 3;
-                    }
-
-                    int index = tableLayoutPanel.Controls.Count;
-                    int row = index / columns;
-                    int col = index % columns;
-
-                    if (tableLayoutPanel.ColumnCount != columns)
-                    {
-                        tableLayoutPanel.ColumnCount = columns;
-                        tableLayoutPanel.ColumnStyles.Clear();
-                        for (int i = 0; i < columns; i++)
-                            tableLayoutPanel.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 50f));
-                    }
-
-                    if (row >= tableLayoutPanel.RowCount)
-                        tableLayoutPanel.RowStyles.Add(new RowStyle(SizeType.Percent, 50f));
-
                     var camera = new CameraControl
                     {
                         ipAddress = Properties.Settings.Default.IP,
@@ -59,7 +32,9 @@ namespace CCTVViewer
                         password = Properties.Settings.Default.Password,
                         Dock = DockStyle.Fill
                     };
-                    tableLayoutPanel.Controls.Add(camera, col, row);
+                    tableLayoutPanel.Controls.Add(camera);
+
+                    updateCameraLayout(Properties.Settings.Default.Camera_GridSize);
                 }
             }
         }
@@ -70,7 +45,8 @@ namespace CCTVViewer
             {
                 var lastControl = tableLayoutPanel.Controls[tableLayoutPanel.Controls.Count - 1];
                 tableLayoutPanel.Controls.Remove(lastControl);
-                lastControl.Dispose();                
+                lastControl.Dispose();
+                updateCameraLayout(Properties.Settings.Default.Camera_GridSize);
             }
         }
 
@@ -93,6 +69,79 @@ namespace CCTVViewer
                 Properties.Settings.Default.Password = cameraConfigControl.password;
                 Properties.Settings.Default.Save();
             }
+        }
+
+        private void updateCameraLayout(int gridSize)
+        {
+            if (gridSize <= 0) gridSize = 1;
+
+            int controlCount = tableLayoutPanel.Controls.Count;
+            if (controlCount == 0)
+            {
+                tableLayoutPanel.RowCount = 0;
+                tableLayoutPanel.ColumnCount = 0;
+                tableLayoutPanel.RowStyles.Clear();
+                tableLayoutPanel.ColumnStyles.Clear();
+                return;
+            }
+
+            int columns = gridSize;
+            int rows = (int)Math.Ceiling((double)controlCount / columns);
+
+            tableLayoutPanel.ColumnCount = columns;
+            tableLayoutPanel.RowCount = rows;
+
+            tableLayoutPanel.ColumnStyles.Clear();
+            for (int i = 0; i < columns; i++)
+            {
+                tableLayoutPanel.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 100f / columns));
+            }
+
+            tableLayoutPanel.RowStyles.Clear();
+            for (int i = 0; i < rows; i++)
+            {
+                tableLayoutPanel.RowStyles.Add(new RowStyle(SizeType.Percent, 100f / rows));
+            }
+
+            for (int i = 0; i < controlCount; i++)
+            {
+                int row = i / columns;
+                int col = i % columns;
+                tableLayoutPanel.SetRow(tableLayoutPanel.Controls[i], row);
+                tableLayoutPanel.SetColumn(tableLayoutPanel.Controls[i], col);
+            }
+        }
+
+        private void singleViewToolStripMenuItem1_Click(object sender, EventArgs e)
+        {
+            updateCameraLayout(1);
+
+            Properties.Settings.Default.Camera_GridSize = 1;
+            Properties.Settings.Default.Save();
+        }
+
+        private void quadView22ToolStripMenuItem1_Click(object sender, EventArgs e)
+        {
+            updateCameraLayout(2);
+
+            Properties.Settings.Default.Camera_GridSize = 2;
+            Properties.Settings.Default.Save();
+        }
+
+        private void cameraView44ToolStripMenuItem1_Click(object sender, EventArgs e)
+        {
+            updateCameraLayout(4);
+
+            Properties.Settings.Default.Camera_GridSize = 4;
+            Properties.Settings.Default.Save();
+        }
+
+        private void cameraView88ToolStripMenuItem1_Click(object sender, EventArgs e)
+        {
+            updateCameraLayout(8);
+
+            Properties.Settings.Default.Camera_GridSize = 8;
+            Properties.Settings.Default.Save();
         }
     }
 }

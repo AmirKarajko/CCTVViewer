@@ -70,5 +70,17 @@ namespace CCTVViewer.Properties {
                 this["Password"] = value;
             }
         }
+        
+        [global::System.Configuration.UserScopedSettingAttribute()]
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.Configuration.DefaultSettingValueAttribute("1")]
+        public int Camera_GridSize {
+            get {
+                return ((int)(this["Camera_GridSize"]));
+            }
+            set {
+                this["Camera_GridSize"] = value;
+            }
+        }
     }
 }
