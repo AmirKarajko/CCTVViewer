@@ -39,11 +39,12 @@
             this.toolStripSeparator1 = new System.Windows.Forms.ToolStripSeparator();
             this.searchVideoToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.tableLayoutPanel = new System.Windows.Forms.TableLayoutPanel();
-            this.cameraLayoutToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
-            this.singleViewToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
-            this.quadView22ToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
-            this.cameraView44ToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
-            this.cameraView88ToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
+            this.layoutToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
+            this.toolStripSeparator3 = new System.Windows.Forms.ToolStripSeparator();
+            this.singleViewToolStripMenuItem1 = new System.Windows.Forms.ToolStripMenuItem();
+            this.quadView22ToolStripMenuItem1 = new System.Windows.Forms.ToolStripMenuItem();
+            this.cameraView44ToolStripMenuItem1 = new System.Windows.Forms.ToolStripMenuItem();
+            this.cameraView88ToolStripMenuItem1 = new System.Windows.Forms.ToolStripMenuItem();
             this.menuStrip1.SuspendLayout();
             this.SuspendLayout();
             // 
@@ -52,8 +53,7 @@
             this.menuStrip1.ImageScalingSize = new System.Drawing.Size(20, 20);
             this.menuStrip1.Items.AddRange(new System.Windows.Forms.ToolStripItem[] {
             this.fileToolStripMenuItem,
-            this.cameraToolStripMenuItem,
-            this.cameraLayoutToolStripMenuItem});
+            this.cameraToolStripMenuItem});
             this.menuStrip1.Location = new System.Drawing.Point(0, 0);
             this.menuStrip1.Name = "menuStrip1";
             this.menuStrip1.Size = new System.Drawing.Size(670, 24);
@@ -82,6 +82,8 @@
             this.toolStripSeparator2,
             this.addCameraToolStripMenuItem,
             this.removeCameraToolStripMenuItem,
+            this.toolStripSeparator3,
+            this.layoutToolStripMenuItem,
             this.toolStripSeparator1,
             this.searchVideoToolStripMenuItem});
             this.cameraToolStripMenuItem.Name = "cameraToolStripMenuItem";
@@ -138,44 +140,49 @@
             this.tableLayoutPanel.Size = new System.Drawing.Size(670, 289);
             this.tableLayoutPanel.TabIndex = 4;
             // 
-            // cameraLayoutToolStripMenuItem
+            // layoutToolStripMenuItem
             // 
-            this.cameraLayoutToolStripMenuItem.DropDownItems.AddRange(new System.Windows.Forms.ToolStripItem[] {
-            this.singleViewToolStripMenuItem,
-            this.quadView22ToolStripMenuItem,
-            this.cameraView44ToolStripMenuItem,
-            this.cameraView88ToolStripMenuItem});
-            this.cameraLayoutToolStripMenuItem.Name = "cameraLayoutToolStripMenuItem";
-            this.cameraLayoutToolStripMenuItem.Size = new System.Drawing.Size(99, 20);
-            this.cameraLayoutToolStripMenuItem.Text = "Camera Layout";
+            this.layoutToolStripMenuItem.DropDownItems.AddRange(new System.Windows.Forms.ToolStripItem[] {
+            this.singleViewToolStripMenuItem1,
+            this.quadView22ToolStripMenuItem1,
+            this.cameraView44ToolStripMenuItem1,
+            this.cameraView88ToolStripMenuItem1});
+            this.layoutToolStripMenuItem.Name = "layoutToolStripMenuItem";
+            this.layoutToolStripMenuItem.Size = new System.Drawing.Size(180, 22);
+            this.layoutToolStripMenuItem.Text = "Layout";
             // 
-            // singleViewToolStripMenuItem
+            // toolStripSeparator3
             // 
-            this.singleViewToolStripMenuItem.Name = "singleViewToolStripMenuItem";
-            this.singleViewToolStripMenuItem.Size = new System.Drawing.Size(191, 22);
-            this.singleViewToolStripMenuItem.Text = "Single View";
-            this.singleViewToolStripMenuItem.Click += new System.EventHandler(this.singleViewToolStripMenuItem_Click);
+            this.toolStripSeparator3.Name = "toolStripSeparator3";
+            this.toolStripSeparator3.Size = new System.Drawing.Size(177, 6);
             // 
-            // quadView22ToolStripMenuItem
+            // singleViewToolStripMenuItem1
             // 
-            this.quadView22ToolStripMenuItem.Name = "quadView22ToolStripMenuItem";
-            this.quadView22ToolStripMenuItem.Size = new System.Drawing.Size(191, 22);
-            this.quadView22ToolStripMenuItem.Text = "Quad View (2×2)";
-            this.quadView22ToolStripMenuItem.Click += new System.EventHandler(this.quadView22ToolStripMenuItem_Click);
+            this.singleViewToolStripMenuItem1.Name = "singleViewToolStripMenuItem1";
+            this.singleViewToolStripMenuItem1.Size = new System.Drawing.Size(191, 22);
+            this.singleViewToolStripMenuItem1.Text = "Single View";
+            this.singleViewToolStripMenuItem1.Click += new System.EventHandler(this.singleViewToolStripMenuItem1_Click);
             // 
-            // cameraView44ToolStripMenuItem
+            // quadView22ToolStripMenuItem1
             // 
-            this.cameraView44ToolStripMenuItem.Name = "cameraView44ToolStripMenuItem";
-            this.cameraView44ToolStripMenuItem.Size = new System.Drawing.Size(191, 22);
-            this.cameraView44ToolStripMenuItem.Text = "16-Camera View (4×4)";
-            this.cameraView44ToolStripMenuItem.Click += new System.EventHandler(this.cameraView44ToolStripMenuItem_Click);
+            this.quadView22ToolStripMenuItem1.Name = "quadView22ToolStripMenuItem1";
+            this.quadView22ToolStripMenuItem1.Size = new System.Drawing.Size(191, 22);
+            this.quadView22ToolStripMenuItem1.Text = "Quad View (2×2)";
+            this.quadView22ToolStripMenuItem1.Click += new System.EventHandler(this.quadView22ToolStripMenuItem1_Click);
             // 
-            // cameraView88ToolStripMenuItem
+            // cameraView44ToolStripMenuItem1
             // 
-            this.cameraView88ToolStripMenuItem.Name = "cameraView88ToolStripMenuItem";
-            this.cameraView88ToolStripMenuItem.Size = new System.Drawing.Size(191, 22);
-            this.cameraView88ToolStripMenuItem.Text = "64-Camera View (8×8)";
-            this.cameraView88ToolStripMenuItem.Click += new System.EventHandler(this.cameraView88ToolStripMenuItem_Click);
+            this.cameraView44ToolStripMenuItem1.Name = "cameraView44ToolStripMenuItem1";
+            this.cameraView44ToolStripMenuItem1.Size = new System.Drawing.Size(191, 22);
+            this.cameraView44ToolStripMenuItem1.Text = "16-Camera View (4×4)";
+            this.cameraView44ToolStripMenuItem1.Click += new System.EventHandler(this.cameraView44ToolStripMenuItem1_Click);
+            // 
+            // cameraView88ToolStripMenuItem1
+            // 
+            this.cameraView88ToolStripMenuItem1.Name = "cameraView88ToolStripMenuItem1";
+            this.cameraView88ToolStripMenuItem1.Size = new System.Drawing.Size(191, 22);
+            this.cameraView88ToolStripMenuItem1.Text = "64-Camera View (8×8)";
+            this.cameraView88ToolStripMenuItem1.Click += new System.EventHandler(this.cameraView88ToolStripMenuItem1_Click);
             // 
             // MainForm
             // 
@@ -206,11 +213,12 @@
         private System.Windows.Forms.ToolStripMenuItem searchVideoToolStripMenuItem;
         private System.Windows.Forms.ToolStripMenuItem configurationToolStripMenuItem;
         private System.Windows.Forms.ToolStripSeparator toolStripSeparator2;
-        private System.Windows.Forms.ToolStripMenuItem cameraLayoutToolStripMenuItem;
-        private System.Windows.Forms.ToolStripMenuItem singleViewToolStripMenuItem;
-        private System.Windows.Forms.ToolStripMenuItem quadView22ToolStripMenuItem;
-        private System.Windows.Forms.ToolStripMenuItem cameraView44ToolStripMenuItem;
-        private System.Windows.Forms.ToolStripMenuItem cameraView88ToolStripMenuItem;
+        private System.Windows.Forms.ToolStripSeparator toolStripSeparator3;
+        private System.Windows.Forms.ToolStripMenuItem layoutToolStripMenuItem;
+        private System.Windows.Forms.ToolStripMenuItem singleViewToolStripMenuItem1;
+        private System.Windows.Forms.ToolStripMenuItem quadView22ToolStripMenuItem1;
+        private System.Windows.Forms.ToolStripMenuItem cameraView44ToolStripMenuItem1;
+        private System.Windows.Forms.ToolStripMenuItem cameraView88ToolStripMenuItem1;
     }
 }
 

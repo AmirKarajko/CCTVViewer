@@ -71,38 +71,6 @@ namespace CCTVViewer
             }
         }
 
-        private void singleViewToolStripMenuItem_Click(object sender, EventArgs e)
-        {
-            updateCameraLayout(1);
-
-            Properties.Settings.Default.Camera_GridSize = 1;
-            Properties.Settings.Default.Save();
-        }
-
-        private void quadView22ToolStripMenuItem_Click(object sender, EventArgs e)
-        {
-            updateCameraLayout(2);
-
-            Properties.Settings.Default.Camera_GridSize = 2;
-            Properties.Settings.Default.Save();
-        }
-
-        private void cameraView44ToolStripMenuItem_Click(object sender, EventArgs e)
-        {
-            updateCameraLayout(4);
-
-            Properties.Settings.Default.Camera_GridSize = 4;
-            Properties.Settings.Default.Save();
-        }
-
-        private void cameraView88ToolStripMenuItem_Click(object sender, EventArgs e)
-        {
-            updateCameraLayout(8);
-
-            Properties.Settings.Default.Camera_GridSize = 8;
-            Properties.Settings.Default.Save();
-        }
-
         private void updateCameraLayout(int gridSize)
         {
             if (gridSize <= 0) gridSize = 1;
@@ -142,6 +110,38 @@ namespace CCTVViewer
                 tableLayoutPanel.SetRow(tableLayoutPanel.Controls[i], row);
                 tableLayoutPanel.SetColumn(tableLayoutPanel.Controls[i], col);
             }
+        }
+
+        private void singleViewToolStripMenuItem1_Click(object sender, EventArgs e)
+        {
+            updateCameraLayout(1);
+
+            Properties.Settings.Default.Camera_GridSize = 1;
+            Properties.Settings.Default.Save();
+        }
+
+        private void quadView22ToolStripMenuItem1_Click(object sender, EventArgs e)
+        {
+            updateCameraLayout(2);
+
+            Properties.Settings.Default.Camera_GridSize = 2;
+            Properties.Settings.Default.Save();
+        }
+
+        private void cameraView44ToolStripMenuItem1_Click(object sender, EventArgs e)
+        {
+            updateCameraLayout(4);
+
+            Properties.Settings.Default.Camera_GridSize = 4;
+            Properties.Settings.Default.Save();
+        }
+
+        private void cameraView88ToolStripMenuItem1_Click(object sender, EventArgs e)
+        {
+            updateCameraLayout(8);
+
+            Properties.Settings.Default.Camera_GridSize = 8;
+            Properties.Settings.Default.Save();
         }
     }
 }
