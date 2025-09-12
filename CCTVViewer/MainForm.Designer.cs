@@ -35,6 +35,8 @@
             this.addCameraToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.removeCameraToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.tableLayoutPanel = new System.Windows.Forms.TableLayoutPanel();
+            this.toolStripSeparator1 = new System.Windows.Forms.ToolStripSeparator();
+            this.searchVideoToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.menuStrip1.SuspendLayout();
             this.SuspendLayout();
             // 
@@ -61,7 +63,7 @@
             // exitToolStripMenuItem
             // 
             this.exitToolStripMenuItem.Name = "exitToolStripMenuItem";
-            this.exitToolStripMenuItem.Size = new System.Drawing.Size(92, 22);
+            this.exitToolStripMenuItem.Size = new System.Drawing.Size(180, 22);
             this.exitToolStripMenuItem.Text = "Exit";
             this.exitToolStripMenuItem.Click += new System.EventHandler(this.exitToolStripMenuItem_Click);
             // 
@@ -69,7 +71,9 @@
             // 
             this.cameraToolStripMenuItem.DropDownItems.AddRange(new System.Windows.Forms.ToolStripItem[] {
             this.addCameraToolStripMenuItem,
-            this.removeCameraToolStripMenuItem});
+            this.removeCameraToolStripMenuItem,
+            this.toolStripSeparator1,
+            this.searchVideoToolStripMenuItem});
             this.cameraToolStripMenuItem.Name = "cameraToolStripMenuItem";
             this.cameraToolStripMenuItem.Size = new System.Drawing.Size(60, 20);
             this.cameraToolStripMenuItem.Text = "Camera";
@@ -77,14 +81,14 @@
             // addCameraToolStripMenuItem
             // 
             this.addCameraToolStripMenuItem.Name = "addCameraToolStripMenuItem";
-            this.addCameraToolStripMenuItem.Size = new System.Drawing.Size(161, 22);
+            this.addCameraToolStripMenuItem.Size = new System.Drawing.Size(180, 22);
             this.addCameraToolStripMenuItem.Text = "Add Camera";
             this.addCameraToolStripMenuItem.Click += new System.EventHandler(this.addCameraToolStripMenuItem_Click);
             // 
             // removeCameraToolStripMenuItem
             // 
             this.removeCameraToolStripMenuItem.Name = "removeCameraToolStripMenuItem";
-            this.removeCameraToolStripMenuItem.Size = new System.Drawing.Size(161, 22);
+            this.removeCameraToolStripMenuItem.Size = new System.Drawing.Size(180, 22);
             this.removeCameraToolStripMenuItem.Text = "Remove Camera";
             this.removeCameraToolStripMenuItem.Click += new System.EventHandler(this.removeCameraToolStripMenuItem_Click);
             // 
@@ -99,6 +103,18 @@
             this.tableLayoutPanel.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 50F));
             this.tableLayoutPanel.Size = new System.Drawing.Size(670, 289);
             this.tableLayoutPanel.TabIndex = 4;
+            // 
+            // toolStripSeparator1
+            // 
+            this.toolStripSeparator1.Name = "toolStripSeparator1";
+            this.toolStripSeparator1.Size = new System.Drawing.Size(177, 6);
+            // 
+            // searchVideoToolStripMenuItem
+            // 
+            this.searchVideoToolStripMenuItem.Name = "searchVideoToolStripMenuItem";
+            this.searchVideoToolStripMenuItem.Size = new System.Drawing.Size(180, 22);
+            this.searchVideoToolStripMenuItem.Text = "Search Video";
+            this.searchVideoToolStripMenuItem.Click += new System.EventHandler(this.searchVideoToolStripMenuItem_Click);
             // 
             // MainForm
             // 
@@ -125,6 +141,8 @@
         private System.Windows.Forms.ToolStripMenuItem addCameraToolStripMenuItem;
         private System.Windows.Forms.ToolStripMenuItem removeCameraToolStripMenuItem;
         private System.Windows.Forms.TableLayoutPanel tableLayoutPanel;
+        private System.Windows.Forms.ToolStripSeparator toolStripSeparator1;
+        private System.Windows.Forms.ToolStripMenuItem searchVideoToolStripMenuItem;
     }
 }
 

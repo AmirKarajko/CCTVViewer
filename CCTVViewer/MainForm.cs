@@ -69,5 +69,11 @@ namespace CCTVViewer
                 lastControl.Dispose();                
             }
         }
+
+        private void searchVideoToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            SearchVideoForm searchVideoForm = new SearchVideoForm();
+            searchVideoForm.Show();
+        }
     }
 }
