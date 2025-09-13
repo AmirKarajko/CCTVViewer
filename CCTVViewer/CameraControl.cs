@@ -25,6 +25,9 @@ namespace CCTVViewer
             string cameraURL = "http://" + ipAddress + "/cgi-bin/snapshot.cgi?chn=" + channel + "&u=" + username + "&p=" + password;
             groupBox.Text = "Camera: " + channel;
 
+            string exeDirectory = AppDomain.CurrentDomain.BaseDirectory;
+            string outputPath = Path.Combine(exeDirectory, channel + "_snapshot.png");
+
             try
             {
                 using (WebClient client = new WebClient())
@@ -33,7 +36,7 @@ namespace CCTVViewer
                     {
                         if (ev.Error != null)
                         {
-                            MessageBox.Show("Error downloading image: " + ev.Error.Message);
+                            // MessageBox.Show("Error downloading image: " + ev.Error.Message);
                             return;
                         }
 
@@ -53,17 +56,18 @@ namespace CCTVViewer
                             }
                             catch (Exception ex)
                             {
-                                MessageBox.Show("Error loading image: " + ex.Message);
+                                // MessageBox.Show("Error loading image: " + ex.Message);
                             }
                         });
-                    };
 
+                        client.DownloadFileAsync(new Uri(cameraURL), outputPath);
+                    };
                     client.DownloadDataAsync(new Uri(cameraURL));
                 }
             }
             catch (Exception ex)
             {
-                MessageBox.Show("Error downloading image: " + ex.Message);
+                // MessageBox.Show("Error downloading image: " + ex.Message);
             }
         }
 
