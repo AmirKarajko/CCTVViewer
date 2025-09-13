@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Drawing;
 using System.Windows.Forms;
 
 namespace CCTVViewer
@@ -155,7 +156,10 @@ namespace CCTVViewer
             {
                 Button addCameraButton = new Button();
                 addCameraButton.Text = "Add Camera";
-                addCameraButton.Dock = DockStyle.Fill;
+                addCameraButton.Size = new Size(200, 60);
+                addCameraButton.Margin = new Padding(0);
+                addCameraButton.Dock = DockStyle.None;
+                addCameraButton.Anchor = AnchorStyles.None;
 
                 addCameraButton.Click += (s, e) => ShowAddCameraForm();
 
