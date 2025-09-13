@@ -23,45 +23,51 @@ namespace CCTVViewer
         {
             // "http://192.168.0.18/cgi-bin/snapshot.cgi?chn=0&u=admin&p=admin"
             string cameraURL = "http://" + ipAddress + "/cgi-bin/snapshot.cgi?chn=" + channel + "&u=" + username + "&p=" + password;
+            groupBox.Text = "Camera: " + channel;
 
             string exeDirectory = AppDomain.CurrentDomain.BaseDirectory;
             string outputPath = Path.Combine(exeDirectory, channel + "_snapshot.png");
-
-            groupBox.Text = "Camera: " + channel;
 
             try
             {
                 using (WebClient client = new WebClient())
                 {
-                    client.DownloadFileCompleted += (s, ev) =>
+                    client.DownloadDataCompleted += (s, ev) =>
                     {
+                        if (ev.Error != null)
+                        {
+                            // MessageBox.Show("Error downloading image: " + ev.Error.Message);
+                            return;
+                        }
+
                         this.Invoke((MethodInvoker)delegate
                         {
                             try
                             {
-                                pictureBox.Image?.Dispose();
+                                using (MemoryStream ms = new MemoryStream(ev.Result))
+                                {
+                                    pictureBox.Image?.Dispose();
 
-                                Image img = Image.FromFile(outputPath);
-
-                                pictureBox.Image = new Bitmap(img);
-                                pictureBox.BackColor = Color.Black;
-
-                                img.Dispose();
-
-                                pictureBox.SizeMode = PictureBoxSizeMode.Zoom;
+                                    Image img = Image.FromStream(ms);
+                                    pictureBox.Image = new Bitmap(img);
+                                    pictureBox.BackColor = Color.Black;
+                                    pictureBox.SizeMode = PictureBoxSizeMode.Zoom;
+                                }
                             }
                             catch (Exception ex)
                             {
-                                //MessageBox.Show("Error loading image: " + ex.Message);
+                                // MessageBox.Show("Error loading image: " + ex.Message);
                             }
                         });
+
+                        client.DownloadFileAsync(new Uri(cameraURL), outputPath);
                     };
-                    client.DownloadFileAsync(new Uri(cameraURL), outputPath);
+                    client.DownloadDataAsync(new Uri(cameraURL));
                 }
             }
             catch (Exception ex)
             {
-                MessageBox.Show("Error downloading image: " + ex.Message);
+                // MessageBox.Show("Error downloading image: " + ex.Message);
             }
         }
 
