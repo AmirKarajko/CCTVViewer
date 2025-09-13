@@ -118,7 +118,7 @@
             this.passwordTextBox.TabIndex = 7;
             this.passwordTextBox.TextChanged += new System.EventHandler(this.passwordTextBox_TextChanged);
             // 
-            // CameraConfigControl
+            // CameraConfigForm
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
@@ -132,9 +132,9 @@
             this.Controls.Add(this.connectButton);
             this.Controls.Add(this.ipLabel);
             this.Controls.Add(this.ipTextBox);
-            this.FormBorderStyle = System.Windows.Forms.FormBorderStyle.FixedSingle;
+            this.FormBorderStyle = System.Windows.Forms.FormBorderStyle.FixedDialog;
             this.MaximizeBox = false;
-            this.Name = "CameraConfigControl";
+            this.Name = "CameraConfigForm";
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
             this.Text = "Camera Configuration";
             this.ResumeLayout(false);

@@ -70,7 +70,7 @@
             this.Controls.Add(this.addButton);
             this.Controls.Add(this.channelTextBox);
             this.Controls.Add(this.channelLabel);
-            this.FormBorderStyle = System.Windows.Forms.FormBorderStyle.FixedSingle;
+            this.FormBorderStyle = System.Windows.Forms.FormBorderStyle.FixedDialog;
             this.MaximizeBox = false;
             this.Name = "AddCameraForm";
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
