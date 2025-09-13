@@ -8,6 +8,8 @@ namespace CCTVViewer
         public MainForm()
         {
             InitializeComponent();
+
+            ToggleAddCameraButtonInTableLayoutPanel();
         }
 
         private void exitToolStripMenuItem_Click(object sender, EventArgs e)
@@ -16,6 +18,11 @@ namespace CCTVViewer
         }
 
         private void addCameraToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            ShowAddCameraForm();
+        }
+
+        private void ShowAddCameraForm()
         {
             using (var addCameraForm = new AddCameraForm())
             {
@@ -73,6 +80,8 @@ namespace CCTVViewer
 
         private void updateCameraLayout(int gridSize)
         {
+            ToggleAddCameraButtonInTableLayoutPanel();
+
             if (gridSize <= 0) gridSize = 1;
 
             int controlCount = tableLayoutPanel.Controls.Count;
@@ -115,7 +124,6 @@ namespace CCTVViewer
         private void singleViewToolStripMenuItem1_Click(object sender, EventArgs e)
         {
             updateCameraLayout(1);
-
             Properties.Settings.Default.Camera_GridSize = 1;
             Properties.Settings.Default.Save();
         }
@@ -123,7 +131,6 @@ namespace CCTVViewer
         private void quadView22ToolStripMenuItem1_Click(object sender, EventArgs e)
         {
             updateCameraLayout(2);
-
             Properties.Settings.Default.Camera_GridSize = 2;
             Properties.Settings.Default.Save();
         }
@@ -131,7 +138,6 @@ namespace CCTVViewer
         private void cameraView44ToolStripMenuItem1_Click(object sender, EventArgs e)
         {
             updateCameraLayout(4);
-
             Properties.Settings.Default.Camera_GridSize = 4;
             Properties.Settings.Default.Save();
         }
@@ -139,9 +145,34 @@ namespace CCTVViewer
         private void cameraView88ToolStripMenuItem1_Click(object sender, EventArgs e)
         {
             updateCameraLayout(8);
-
             Properties.Settings.Default.Camera_GridSize = 8;
             Properties.Settings.Default.Save();
         }
+
+        private void ToggleAddCameraButtonInTableLayoutPanel()
+        {
+            if (tableLayoutPanel.Controls.Count == 0)
+            {
+                Button addCameraButton = new Button();
+                addCameraButton.Text = "Add Camera";
+                addCameraButton.Dock = DockStyle.Fill;
+
+                addCameraButton.Click += (s, e) => ShowAddCameraForm();
+
+                tableLayoutPanel.Controls.Add(addCameraButton);
+                return;
+            }
+
+            foreach (Control ctrl in tableLayoutPanel.Controls)
+            {
+                if (ctrl is Button addCameraButton && addCameraButton.Text == "Add Camera")
+                {
+                    tableLayoutPanel.Controls.Remove(addCameraButton);
+                    addCameraButton.Dispose();
+                    break;
+                }
+            }
+        }
+
     }
 }
