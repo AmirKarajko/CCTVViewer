@@ -77,5 +77,10 @@ namespace CCTVViewer
         {
             this.Parent?.Controls.Remove(this);
         }
+
+        private void copyImageToClipboardToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            Clipboard.SetImage(pictureBox.Image);
+        }
     }
 }
